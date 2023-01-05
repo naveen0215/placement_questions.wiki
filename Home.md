@@ -8,4 +8,10 @@ In similar way `pkg2 `is imported in `pkg3`, hence all the files included in `pk
 Eventhough we have imported `pkg1`inside `pkg2`, and if we still try to import only `pkg2` and assume that `pkg1` can be internally imported by `pkg2`, that is a wrong assumption. Every time if we need to import any file we need to specify it explicitly. Importing one file just imports the files within it, but not the another import file within the program. By the above example it is very clear that `pkg3` can use only file3.txt and file4.txt as they are included files in `pkg2`and import `pkg1` was also existed within the `pkg2`but it didn't even executed as it as not been triggered.   
 
 
-**IN UVMF:**
+**IN UVMF:**  
+
+In UVMF, for system level testbench generation there will be generation of 3 main hierarchical packages they are agent_pkg ,sub_env_pkg and env_pkg. All the files included in agent_pkg are available for sub_env_pkg as it internally imports the agent_pkg and in similar way env_pkg imports sub_env_Pkg.    
+ 
+ Now if we try to compile and simulate the whole code we will get compile error as the files which are included in agent_pkg are not available to use at environment level because env_pkg as not imported the agent_pkg. Eventhough agent is hierarchically below the environmrnt still it was not able to access the agent_pkg. By this it is very clear that imports are not hierarchically usable, If we want to use any internal blocks files still we have to import that file and has to reuse. 
+
+* **NOTE:** ``For Successful compilation of generated system level code using UVMF, we have to import the agent packages in the system level environment yaml file. So that all the files from sub_env blocks and agent blocks are available and can be used by the top_env block.``      
