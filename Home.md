@@ -1,5 +1,9 @@
-**Packages are not hirerchial in nature.** 
+**Packages are not hirerchial in nature.**   
 
+![import1 drawio](https://user-images.githubusercontent.com/113417083/210945059-8afa4751-cb48-4f38-92e6-afb4558a5b70.png)  
+
+      Figure 1: General example for importing packages.
+  
 Let us assume the above example, in which the `pkg1` are included with 2 files. In similar way `pkg2` is imported with `pkg1` along with including 2 files and `pkg3` is imported with `pkg2`and includes two more files.  
 
 Since `pkg1` is imported inside `pkg2`, all the files which are included in `pkg1` are visible and can be reused by the `pkg2`.   
@@ -10,8 +14,20 @@ Eventhough we have imported `pkg1`inside `pkg2`, and if we still try to import o
 
 **IN UVMF:**  
 
-In UVMF, for system level testbench generation there will be generation of 3 main hierarchical packages they are agent_pkg ,sub_env_pkg and env_pkg. All the files included in agent_pkg are available for sub_env_pkg as it internally imports the agent_pkg and in similar way env_pkg imports sub_env_Pkg.    
+
+In UVMF, for system level testbench generation there will be generation of 3 main hierarchical packages they are agent_pkg ,sub_env_pkg and env_pkg. All the files included in agent_pkg are available for sub_env_pkg as it internally imports the agent_pkg and in similar way env_pkg imports sub_env_Pkg.   
+   
+ ![import2](https://user-images.githubusercontent.com/113417083/210991685-3e334279-e4f5-4d51-9276-58142ab8d666.jpg)
+
+      Figure 2: Only sub_env_pkg is imported, agent_pkg files cannot be used in env_pkg as it has not been imported.
  
+
  Now if we try to compile and simulate the whole code we will get compile error as the files which are included in agent_pkg are not available to use at environment level because env_pkg as not imported the agent_pkg. Eventhough agent is hierarchically below the environmrnt still it was not able to access the agent_pkg. By this it is very clear that imports are not hierarchically usable, If we want to use any internal blocks files still we have to import that file and has to reuse. 
+
+
+
+![import3](https://user-images.githubusercontent.com/113417083/210993648-86fb774f-f7a9-4445-8635-f1fb0e6ed00b.jpg)  
+
+       Figure 3: agent_pkg and sub_env_pkg are imported in env_pkg for sucessfull compilation.
 
 * **NOTE:** ``For Successful compilation of generated system level code using UVMF, we have to import the agent packages in the system level environment yaml file. So that all the files from sub_env blocks and agent blocks are available and can be used by the top_env block.``      
