@@ -15,19 +15,27 @@ Eventhough we have imported `pkg1`inside `pkg2`, and if we still try to import o
 **IN UVMF:**  
 
 
-In UVMF, for system level testbench generation there will be generation of 3 main hierarchical packages they are agent_pkg ,sub_env_pkg and env_pkg. All the files included in agent_pkg are available for sub_env_pkg as it internally imports the agent_pkg and in similar way env_pkg imports sub_env_Pkg.   
+In UVMF, for system level testbench generation there will be generation of 3 main hierarchical packages they are agent_pkg,sub_env_pkg and env_pkg. All the files included in agent_pkg are available for sub_env_pkg as it internally imports the agent_pkg and in similar way env_pkg imports sub_env_Pkg.   
    
  ![import2](https://user-images.githubusercontent.com/113417083/210991685-3e334279-e4f5-4d51-9276-58142ab8d666.jpg)
 
       Figure 2: Only sub_env_pkg is imported, agent_pkg files cannot be used in env_pkg as it has not been imported.
  
 
- Now if we try to compile and simulate the whole code we will get compile error as the files which are included in agent_pkg are not available to use at environment level because env_pkg as not imported the agent_pkg. Eventhough agent is hierarchically below the environmrnt still it was not able to access the agent_pkg. By this it is very clear that imports are not hierarchically usable, If we want to use any internal blocks files still we have to import that file and has to reuse. 
+ Now if we try to compile and simulate the whole code we will get compile error as the files which are included in agent_pkg are not available to use at environment level because env_pkg as not imported the agent_pkg. Eventhough agent is hierarchically below the environment still it was not able to access the agent_pkg. By this, it is very clear that imports are not hierarchically usable, if we want to use any internal blocks files still we have to import that file and has to reuse. 
 
 
 
 ![import3](https://user-images.githubusercontent.com/113417083/210993648-86fb774f-f7a9-4445-8635-f1fb0e6ed00b.jpg)  
 
-       Figure 3: agent_pkg and sub_env_pkg are imported in env_pkg for sucessfull compilation.
+       Figure 3: agent_pkg and sub_env_pkg are imported in env_pkg for successful compilation.
 
 * **NOTE:** ``For Successful compilation of generated system level code using UVMF, we have to import the agent packages in the system level environment yaml file. So that all the files from sub_env blocks and agent blocks are available and can be used by the top_env block.``      
+
+
+##  `ifndef and `endif how it will work: 
+
+*`ifndef`* is a macro which compiles during pre-comiplation phase, this is similar to (if!)*`if NOT`* condition if a particular macro is not defined then *`if NOT`* condition becomes true and executes the statements below it. The meaning of *`ifndef`* is that, if a particular macro is defined earlier consider that for compiling and it also tells the simulator not to compile the same macro again, incase if it is not defined then the codes below this macros are defined and compiled.
+
+* Example1: An example which uses ``ifndef` macro to compile the set of statements (Different macros name given to different files).
+
