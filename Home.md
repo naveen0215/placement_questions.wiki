@@ -33,9 +33,26 @@ In UVMF, for system level testbench generation there will be generation of 3 mai
 * **NOTE:** ``For Successful compilation of generated system level code using UVMF, we have to import the agent packages in the system level environment yaml file. So that all the files from sub_env blocks and agent blocks are available and can be used by the top_env block.``      
 
 
-##  `ifndef and `endif how it will work: 
+## ifndef and endif how it will work: 
 
-*`ifndef`* is a macro which compiles during pre-comiplation phase, this is similar to (if!)*`if NOT`* condition if a particular macro is not defined then *`if NOT`* condition becomes true and executes the statements below it. The meaning of *`ifndef`* is that, if a particular macro is defined earlier consider that for compiling and it also tells the simulator not to compile the same macro again, incase if it is not defined then the codes below this macros are defined and compiled.
+`ifndef` is a macro which compiles during pre-comiplation phase, this is similar to (if!)`if NOT` condition if a particular macro is not defined then  `if NOT` condition becomes true and executes the statements below it. The meaning of `ifndef` is that, if a particular macro is defined earlier consider that for compiling and it also tells the simulator not to compile the same macro again, incase if it is not defined then the codes below this macros are defined and compiled.
 
-* Example1: An example which uses ``ifndef` macro to compile the set of statements (Different macros name given to different files).
+* Example1: An example which uses `ifndef` macro to compile the set of statements (Different macros name given to different files).
+             
+     ``` 
 
+`include "class1.sv"       
+`include "class2.sv"  
+
+module display;
+extended_class_1 ex1_h;
+extended_class_2 ex2_h;
+initial begin
+  ex1_h=new();
+  ex2_h=new();
+  ex1_h.display();
+  ex2_h.display();
+end
+endmodule
+
+     ```
