@@ -154,5 +154,10 @@ Another file having macros with the same name and since this has already been co
                $display("-------------------------------");
            endfunction
          endclass
-         `endif
+         `endif  
 
+
+**OUTPUT:**
+Error during compilation as two files have the same macro names. 
+
+![ifndef1](https://user-images.githubusercontent.com/113417083/211523648-2bf82bfb-a5ab-462e-9546-02a3c27675d8.png)
